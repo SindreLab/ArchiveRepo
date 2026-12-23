@@ -1,0 +1,41 @@
+datamodule:
+  _target_: src.datamodules.my_datamodule.MyDataset
+  data_dir: "datasets"
+  batch_size: 3
+
+model:
+  _target_: src.models.my_module.MyTrain
+  device : "cuda:0" #"cpu"
+  num_classes: 2   # 分类类别数
+
+  D_optimizer:
+    _target_: torch.optim.Adam
+    _partial_: true
+    lr: 0.001
+    weight_decay: 0.0
+
+  G_optimizer:
+    _target_: torch.optim.Adam
+    _partial_: true
+    lr: 0.001
+    weight_decay: 0.0
+  loss1:
+    _target_: torch.nn.BCELoss
+
+  loss2:
+    _target_: torch.nn.L1Loss
+
+  G_net:
+    _target_: src.models.components.my_net.generator
+    d: 64
+  D_net:
+    _target_: src.models.components.my_net.discriminator
+    d: 64
+
+
+
+train:
+  seed: 1024
+  epochs: 200
+  ckpt_path: "logs/runs/${name}/${now:%Y-%m-%d}_${now:%H-%M-%S}/best_model.pt"
+  resume_from_checkpoint: "logs/runs/${name}/last_model.pt"

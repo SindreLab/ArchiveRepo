@@ -9,6 +9,7 @@
 | --- | --- | --- |
 | 正畸三维动画演示 | [OrthoAnimationDemo](OrthoAnimationDemo/) | Three.js 上下颌牙齿/牙龈 CTM 动画与 GIF 导出 |
 | Denta 3D Project | [Denta_3d_project](Denta_3d_project/) | 牙科三维视觉、分割、生成、关键点与部署项目说明及截图 |
+| GAN 缺陷分割 | [GAN-Defect-Segmentation](GAN-Defect-Segmentation/) | 用条件 GAN 从表面图像生成缺陷掩膜，含网络结构、训练代码和实验说明 |
 
 ### 正畸三维动画演示
 

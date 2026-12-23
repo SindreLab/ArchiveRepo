@@ -1,0 +1,9 @@
+datasets/
+logs/
+outputs/
+multirun/
+*.pt
+*.pth
+*.ckpt
+.idea/
+__pycache__/
