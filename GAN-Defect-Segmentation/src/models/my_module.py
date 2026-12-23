@@ -4,7 +4,6 @@ from torch import nn
 from tqdm import tqdm
 
 from src.utils import get_logger
-from torchmetrics import Accuracy, Dice
 
 log = get_logger(__name__)
 

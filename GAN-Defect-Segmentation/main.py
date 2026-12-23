@@ -38,7 +38,12 @@ def main(config_global: DictConfig):
         transforms.Normalize(mean=[.5,.5,.5],std=[.5,.5,.5])
     ])
 
-    dataset=ImageFolder(config.datamodule.data_dir,transform=transform)
+    data_dir = hydra.utils.to_absolute_path(config.datamodule.data_dir)
+    if config.datamodule.data_dir == "datasets" and not os.path.exists(data_dir):
+        from archive_preview import ImagePairs
+        dataset = ImagePairs(transform)
+    else:
+        dataset = ImageFolder(data_dir, transform=transform)
     train_dataloader=torch.utils.data.DataLoader(dataset, batch_size=config.datamodule.batch_size, shuffle=True)
 
     # 初始化模型加载器
